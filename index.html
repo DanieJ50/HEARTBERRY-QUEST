@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff5f91" />
+  <meta name="description" content="Heartberry Quest — a colorful match-and-pop web game by Berry Belle Studios." />
+  <title>Heartberry Quest | Berry Belle Studios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="float-shape shape-a"></span>
+    <span class="float-shape shape-b"></span>
+    <span class="float-shape shape-c"></span>
+    <span class="float-shape shape-d"></span>
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✦</span>
+    <span class="sparkle s3">✧</span>
+    <span class="sparkle s4">✦</span>
+  </div>
+
+  <header class="topbar">
+    <button class="brand-button" id="brandHome" type="button" aria-label="Go to game map">
+      <span class="brand-mark">🍓</span>
+      <span class="brand-copy"><strong>HEARTBERRY QUEST</strong><small>BERRY BELLE STUDIOS</small></span>
+    </button>
+
+    <div class="top-stats" aria-label="Player stats">
+      <div class="stat-pill"><span>🪙</span><strong id="coinCount">0</strong></div>
+      <div class="stat-pill"><span>⭐</span><strong id="starCount">0</strong></div>
+      <button class="icon-pill" id="soundToggle" type="button" aria-label="Toggle sound">🔊</button>
+    </div>
+
+    <button class="profile-chip" id="profileOpen" type="button" aria-label="Open player profile">
+      <img id="headerAvatar" src="assets/characters/Ruby_Razzleberry.png" alt="Player avatar" />
+      <span><small>PLAYER</small><strong id="headerName">Berry Player</strong></span>
+      <b>⚙️</b>
+    </button>
+  </header>
+
+  <main class="app-shell">
+    <section class="view active" id="mapView" aria-labelledby="mapTitle">
+      <div class="hero-strip">
+        <div class="hero-copy">
+          <span class="eyebrow">🍓 BERRY BELLE STUDIOS PRESENTS</span>
+          <h1 id="mapTitle">POP YOUR WAY THROUGH THE BERRY REALM.</h1>
+          <p>Match colorful berries, unlock regions, earn badges, and help the Berry Bunch restore the scattered Heartberry sparks.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="continueButton" type="button">▶ PLAY NEXT LEVEL</button>
+            <button class="soft-button" id="dailyJump" type="button">🏅 DAILY CHALLENGES</button>
+          </div>
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+          <div class="orbital-ring ring-one"></div>
+          <div class="orbital-ring ring-two"></div>
+          <img class="hero-mascot hero-ruby" src="assets/characters/Ruby_Razzleberry.png" alt="" />
+          <img class="hero-mascot hero-sunny" src="assets/characters/Sunny_Goldenberry.png" alt="" />
+          <div class="heartberry">❤<span>✦</span></div>
+        </div>
+      </div>
+
+      <section class="daily-panel" id="dailySection" aria-labelledby="dailyTitle">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">TODAY IN THE BERRY REALM</span>
+            <h2 id="dailyTitle">DAILY CHALLENGES</h2>
+          </div>
+          <div class="daily-streak">🔥 <strong id="dailyStreak">1</strong> DAY STREAK</div>
+        </div>
+        <div class="challenge-grid" id="challengeGrid"></div>
+      </section>
+
+      <section class="world-panel" aria-labelledby="worldTitle">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">THE ADVENTURE MAP</span>
+            <h2 id="worldTitle">THE BERRY REALM</h2>
+          </div>
+          <p class="section-note">Complete a level to unlock the next stop on the trail.</p>
+        </div>
+        <div class="world-map" id="worldMap"></div>
+      </section>
+
+      <section class="badge-panel" aria-labelledby="badgeTitle">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR TROPHY SHELF</span>
+            <h2 id="badgeTitle">BADGE CABINET</h2>
+          </div>
+          <button class="soft-button compact" id="badgeProfileOpen" type="button">VIEW PROFILE ✨</button>
+        </div>
+        <div class="badge-row" id="badgeRow"></div>
+      </section>
+    </section>
+
+    <section class="view game-view" id="gameView" aria-labelledby="gameLevelTitle">
+      <div class="game-topline">
+        <button class="back-button" id="backToMap" type="button">← MAP</button>
+        <div class="level-heading">
+          <span id="gameRegion">RAZZLE RIDGE</span>
+          <h2 id="gameLevelTitle">LEVEL 1</h2>
+        </div>
+        <div class="game-mini-stats">
+          <div><small>SCORE</small><strong id="gameScore">0</strong></div>
+          <div><small>MOVES</small><strong id="gameMoves">20</strong></div>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <aside class="goal-card">
+          <span class="eyebrow">LEVEL GOAL</span>
+          <div class="goal-icon">🎯</div>
+          <h3 id="goalText">Reach 1,500 points</h3>
+          <div class="goal-progress"><span id="goalBar"></span></div>
+          <div class="goal-numbers"><strong id="goalCurrent">0</strong><span>/</span><strong id="goalTarget">1500</strong></div>
+          <div class="mascot-tip">
+            <img id="levelMascot" src="assets/characters/Ruby_Razzleberry.png" alt="Level guide mascot" />
+            <p id="mascotTip">Ruby says: Big matches make big magic!</p>
+          </div>
+        </aside>
+
+        <section class="board-stage" aria-label="Match three game board">
+          <div class="combo-banner" id="comboBanner">BERRY BLAST!</div>
+          <div class="board-frame">
+            <div class="game-board" id="gameBoard" role="grid" aria-label="8 by 8 berry puzzle board"></div>
+          </div>
+          <div class="power-bar" aria-label="Power ups">
+            <button class="power-button" id="shufflePower" type="button"><span>🔀</span><strong>SHUFFLE</strong><small id="shuffleCount">2</small></button>
+            <button class="power-button" id="hammerPower" type="button"><span>🔨</span><strong>BERRY BONK</strong><small id="hammerCount">2</small></button>
+            <button class="power-button" id="rainbowPower" type="button"><span>🌈</span><strong>COLOR POP</strong><small id="rainbowCount">1</small></button>
+          </div>
+        </section>
+
+        <aside class="level-side-card">
+          <span class="eyebrow">LEVEL REWARDS</span>
+          <div class="reward-stars" id="liveStars">☆☆☆</div>
+          <p>Beat the target. Extra score earns extra stars.</p>
+          <div class="mini-rule"><span>✨</span><p><strong>4 MATCH</strong><br />Creates a sparkle bonus.</p></div>
+          <div class="mini-rule"><span>💥</span><p><strong>CASCADE</strong><br />Combos multiply your score.</p></div>
+          <div class="mini-rule"><span>🏅</span><p><strong>DAILIES</strong><br />Every move can advance today's challenges.</p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button id="mobileMap" type="button"><span>🗺️</span>MAP</button>
+    <button id="mobileDaily" type="button"><span>🏅</span>DAILY</button>
+    <button id="mobileProfile" type="button"><span>👤</span>PROFILE</button>
+  </nav>
+
+  <dialog class="modal" id="profileModal">
+    <form method="dialog" class="modal-card profile-modal-card" id="profileForm">
+      <button class="modal-close" value="cancel" aria-label="Close profile">×</button>
+      <span class="eyebrow">YOUR BERRY PASSPORT</span>
+      <h2>PLAYER PROFILE</h2>
+
+      <div class="profile-editor">
+        <div class="avatar-editor">
+          <div class="avatar-ring"><img id="profileAvatarPreview" src="assets/characters/Ruby_Razzleberry.png" alt="Profile avatar preview" /></div>
+          <label class="upload-button" for="avatarUpload">📷 UPLOAD PHOTO</label>
+          <input id="avatarUpload" type="file" accept="image/*" hidden />
+        </div>
+        <div class="profile-fields">
+          <label for="playerName">DISPLAY NAME</label>
+          <input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Berry Player" />
+          <label>OR PICK A BERRY BUNCH AVATAR</label>
+          <div class="avatar-presets" id="avatarPresets"></div>
+        </div>
+      </div>
+
+      <div class="profile-summary">
+        <div><span>⭐</span><strong id="profileStars">0</strong><small>STARS</small></div>
+        <div><span>🏆</span><strong id="profileLevels">0</strong><small>LEVELS WON</small></div>
+        <div><span>🏅</span><strong id="profileBadges">0</strong><small>BADGES</small></div>
+        <div><span>🪙</span><strong id="profileCoins">0</strong><small>COINS</small></div>
+      </div>
+
+      <div class="profile-badges">
+        <h3>BADGES</h3>
+        <div class="badge-row" id="profileBadgeRow"></div>
+      </div>
+
+      <button class="primary-button save-profile" id="saveProfile" value="default" type="submit">SAVE PROFILE ✨</button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="resultModal">
+    <div class="modal-card result-card">
+      <div class="result-burst" aria-hidden="true">✦</div>
+      <img id="resultMascot" src="assets/characters/Sunny_Goldenberry.png" alt="Celebrating mascot" />
+      <span class="eyebrow" id="resultEyebrow">LEVEL COMPLETE</span>
+      <h2 id="resultTitle">BERRY BRILLIANT!</h2>
+      <div class="result-stars" id="resultStars">★★★</div>
+      <p id="resultMessage">You restored a little more sparkle to the Berry Realm.</p>
+      <div class="result-score"><span>SCORE</span><strong id="resultScore">0</strong></div>
+      <div class="result-actions">
+        <button class="soft-button" id="resultMap" type="button">🗺️ MAP</button>
+        <button class="primary-button" id="resultNext" type="button">NEXT LEVEL ▶</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
